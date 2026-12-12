@@ -90,17 +90,20 @@ siteNav.addEventListener("click", (event) => {
   siteNav.classList.remove("is-open");
 });
 
-document.querySelector(".copy-email").addEventListener("click", async (event) => {
-  try {
-    await navigator.clipboard.writeText(event.currentTarget.dataset.email);
-    toast.textContent = "Email address copied";
-  } catch {
-    toast.textContent = "Email: " + event.currentTarget.dataset.email;
-  }
-  toast.classList.add("is-visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2400);
-});
+const copyEmailButton = document.querySelector(".copy-email");
+if (copyEmailButton) {
+  copyEmailButton.addEventListener("click", async (event) => {
+    try {
+      await navigator.clipboard.writeText(event.currentTarget.dataset.email);
+      toast.textContent = "Email address copied";
+    } catch {
+      toast.textContent = "Email: " + event.currentTarget.dataset.email;
+    }
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2400);
+  });
+}
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => {
@@ -110,7 +113,7 @@ if ("IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".skill-group, .about-heading, .about-copy, .section-heading, .toolkit-intro").forEach((element, index) => {
+  document.querySelectorAll(".skill-group, .about-heading, .about-copy, .section-heading, .toolkit-intro, .deployment-intro, .deployment-step, .deployment-stack").forEach((element, index) => {
     element.classList.remove("reveal");
     element.style.animationDelay = `${Math.min(index % 4, 3) * 90}ms`;
     observer.observe(element);

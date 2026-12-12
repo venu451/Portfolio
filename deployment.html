@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1627">
+  <meta name="description" content="A walkthrough of deploying Venu Gopal's portfolio on AWS, covering EC2, Ubuntu, Nginx, DNS, HTTP access, Certbot, SSL/TLS configuration, and troubleshooting.">
+  <title>How I Deployed This Portfolio on AWS | Venu Gopal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="index.html#home" aria-label="Venu Gopal, home">venu<span>.</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html#toolkit">Competencies</a>
+      <a href="index.html#about">Experience</a>
+      <a href="index.html#work">Projects</a>
+      <a href="#journey" aria-current="page">Deployment</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-resume" href="Venu_Gopal.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <section class="deployment-section deployment-page section-wrap" id="journey" aria-labelledby="deployment-title">
+      <div class="section-heading deployment-heading reveal">
+        <div><p class="eyebrow">THIS PORTFOLIO / AWS DEPLOYMENT</p><h1 id="deployment-title">How I Deployed This Portfolio on AWS<span class="title-stop">.</span></h1></div>
+        <span class="section-count">01 / SITE DEPLOYMENT</span>
+      </div>
+      <div class="deployment-intro reveal">
+        <p>This page documents the deployment of this portfolio. It follows the path from an Ubuntu EC2 instance and Nginx setup through DNS, HTTP access, Certbot validation and HTTPS configuration.</p>
+      </div>
+      <div class="deployment-project-links reveal">
+        <div><span>CUSTOM DOMAIN</span><strong>devopspractice.work.gd</strong></div>
+        <a href="https://github.com/venu451/Portfolio" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="deployment-architecture reveal">
+        <div class="architecture-heading"><p class="eyebrow">REQUEST / RESPONSE PATH</p><h2>How the pieces connect</h2></div>
+        <ol class="architecture-flow" aria-label="Portfolio deployment architecture">
+          <li><span>01</span><strong>Visitor</strong><small>Browser request</small></li>
+          <li><span>02</span><strong>DNS</strong><small>devopspractice.work.gd</small></li>
+          <li><span>03</span><strong>AWS EC2</strong><small>Ubuntu instance</small></li>
+          <li><span>04</span><strong>Nginx</strong><small>Web server</small></li>
+          <li><span>05</span><strong>Portfolio</strong><small>HTML · CSS · JS</small></li>
+        </ol>
+        <p class="architecture-note">Certbot and Let’s Encrypt handle domain validation and certificate issuance; Nginx serves HTTPS after the certificate is issued and tested.</p>
+      </div>
+      <ol class="deployment-timeline">
+        <li class="deployment-step reveal">
+          <div class="deployment-step-top"><span class="deployment-icon" aria-hidden="true">☁</span><span class="deployment-number">01</span><span class="deployment-category">CLOUD INFRASTRUCTURE</span></div>
+          <h2>AWS EC2 – Cloud Infrastructure</h2>
+          <p>Created and configured an Ubuntu EC2 instance to host the portfolio.</p>
+          <ul><li>Launched an Ubuntu EC2 instance and configured SSH access.</li><li>Configured the instance network and security group for web traffic.</li><li>Used the public IP address to reach the server.</li></ul>
+        </li>
+        <li class="deployment-step reveal">
+          <div class="deployment-step-top"><span class="deployment-icon" aria-hidden="true">⌘</span><span class="deployment-number">02</span><span class="deployment-category">LINUX / WEB SERVER</span></div>
+          <h2>Linux &amp; Nginx – Web Server Setup</h2>
+          <p>Configured Nginx to serve the static portfolio reliably.</p>
+          <ul><li>Installed Nginx, enabled it at boot and checked that the service was running.</li><li>Copied the site into <code>/var/www/portfolio</code>.</li><li>Pointed the Nginx server block at that document root and enabled it through <code>sites-available</code> / <code>sites-enabled</code>.</li></ul>
+          <details class="deployment-commands">
+            <summary>Show the Nginx setup commands</summary>
+            <pre><code>sudo apt update
+sudo apt install nginx -y
+sudo systemctl enable nginx
+sudo systemctl start nginx
+sudo systemctl status nginx</code></pre>
+          </details>
+        </li>
+        <li class="deployment-step reveal">
+          <div class="deployment-step-top"><span class="deployment-icon" aria-hidden="true">⌖</span><span class="deployment-number">03</span><span class="deployment-category">DNS / DOMAIN</span></div>
+          <h2>DNS – Custom Domain Configuration</h2>
+          <p>Configured DNS records with DNSExit to point the custom domain at the EC2 host.</p>
+          <ul><li><strong>A</strong> record: <code>devopspractice.work.gd</code> → EC2 public IP.</li><li><strong>CNAME</strong> record: <code>www</code> → <code>devopspractice.work.gd</code>.</li><li>Checked resolution with <code>dig +short</code> for both hostnames.</li></ul>
+        </li>
+        <li class="deployment-step reveal">
+          <div class="deployment-step-top"><span class="deployment-icon" aria-hidden="true">↗</span><span class="deployment-number">04</span><span class="deployment-category">HTTP / ACCESSIBILITY</span></div>
+          <h2>HTTP – Website Accessibility</h2>
+          <p>Set up the web server and network path for domain access.</p>
+          <ul><li>Configured Nginx to listen on port 80 and allowed inbound TCP port 80 in the EC2 security group.</li><li>Tested HTTP access for the root and <code>www</code> hostnames.</li><li>Prepared the webroot path for Let’s Encrypt HTTP-01 validation.</li></ul>
+        </li>
+        <li class="deployment-step reveal">
+          <div class="deployment-step-top"><span class="deployment-icon" aria-hidden="true">◇</span><span class="deployment-number">05</span><span class="deployment-category">SSL/TLS / HTTPS</span></div>
+          <h2>SSL/TLS – HTTPS Security</h2>
+          <p>Worked through certificate validation and HTTPS configuration using Certbot and Let’s Encrypt.</p>
+          <ul><li>Installed Certbot separately and used webroot authentication to keep Nginx in control of the site configuration.</li><li>Served ACME challenge files from <code>/var/www/certs/.well-known/acme-challenge</code> and prepared a certificate request for both hostnames.</li><li>Prepared an HTTPS server block for TLS 1.2/1.3, HTTP-to-HTTPS redirects and automatic renewal checks.</li></ul>
+          <p class="deployment-note"><strong>HTTPS status:</strong> Treat HTTPS as live only after the certificate is issued and both hostnames pass an end-to-end HTTPS test.</p>
+        </li>
+        <li class="deployment-step reveal">
+          <div class="deployment-step-top"><span class="deployment-icon" aria-hidden="true">⚙</span><span class="deployment-number">06</span><span class="deployment-category">TROUBLESHOOTING</span></div>
+          <h2>Real-World Challenges</h2>
+          <p>Diagnosed issues across DNS, the web server and certificate validation.</p>
+          <ul><li><strong>ACME 404:</strong> Traced the failure to a mismatch between Certbot’s webroot and Nginx’s challenge directory, then aligned the paths.</li><li><strong>Connection timeout:</strong> Checked DNS resolution, security-group rules and whether Nginx was listening on port 80.</li><li><strong>Nginx startup failure:</strong> Investigated a missing or broken <code>sites-enabled</code> link; validated the configuration with <code>nginx -t</code> before reloading.</li></ul>
+        </li>
+      </ol>
+      <div class="deployment-stack reveal">
+        <h2>Technologies &amp; tools</h2>
+        <div class="deployment-tags" aria-label="Technologies and tools">
+          <span>AWS EC2</span><span>Ubuntu</span><span>Nginx</span><span>DNSExit</span><span>DNS</span><span>Certbot</span><span>Let’s Encrypt</span><span>SSL/TLS</span><span>GitHub</span>
+        </div>
+      </div>
+      <div class="deployment-lessons reveal">
+        <p class="eyebrow">WHAT THIS PROJECT TAUGHT ME</p>
+        <p>How cloud provisioning, Linux administration, DNS, HTTP-01 validation, TLS configuration and service troubleshooting fit together when taking a static site from local files to an internet-facing deployment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><a class="wordmark" href="index.html#home">venu<span>.</span></a><span>Where curiosity meets craft · Hyderabad, India</span></div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="mailto:venu40507@gmail.com">Email <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/venugopal451" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="index.html#home">Back to portfolio <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
