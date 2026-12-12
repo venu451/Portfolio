@@ -15,13 +15,21 @@ const caseStudies = {
     result: "200+ pipelines supported <span>·</span> four release environments",
     tags: ["GITHUB ACTIONS", "GOCD", "DOCKER", "JAVA"]
   },
-  operations: {
+  observability: {
     label: "OPERATIONS / OBSERVABILITY",
     index: "CASE 03",
     title: "Turn operational noise<br>into useful signals.",
-    description: "Created Grafana dashboards for application and infrastructure health, maintained Logstash ingestion, and used Ansible for repeatable security remediation. Also managed SSL certificates for GSLB VIPs, NGINX and Java services, and AWS IAM access-key operations.",
-    result: "4 release environments <span>·</span> repeatable security remediation",
-    tags: ["GRAFANA", "ANSIBLE", "SSL LIFECYCLE", "AWS IAM"]
+    description: "Created Grafana dashboards for application and infrastructure health, maintained ELK/Logstash ingestion pipelines, and used operational metrics to make system behavior easier to understand and investigate.",
+    result: "Centralized monitoring <span>·</span> clearer incident visibility",
+    tags: ["GRAFANA", "ELASTICSEARCH", "LOGSTASH", "KIBANA"]
+  },
+  certificates: {
+    label: "SECURITY / CERTIFICATE MANAGEMENT",
+    index: "CASE 04",
+    title: "Prevent expiry surprises.<br>Keep trust intact.",
+    description: "Managed the SSL certificate lifecycle for GSLB VIPs, NGINX and Java services, coordinating renewals and validation to reduce availability risk and keep production traffic secure.",
+    result: "Managed renewal workflows <span>·</span> reduced certificate risk",
+    tags: ["SSL / TLS", "GSLB VIPS", "NGINX", "JAVA"]
   }
 };
 

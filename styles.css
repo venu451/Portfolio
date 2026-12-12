@@ -133,6 +133,11 @@ body.is-light .topbar { background: rgba(246,247,242,.94); }
 .work-tab { width: 100%; min-height: 93px; padding: 1.2rem .8rem; display: grid; grid-template-columns: 32px 1fr 20px; align-items: center; gap: .4rem; text-align: left; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .18s ease, padding .18s ease; }
 .work-tab:hover, .work-tab.is-active { background: var(--white); padding-left: 1rem; }
 .work-tab.is-active { box-shadow: inset 3px 0 var(--coral); }
+.work-tab.is-active, .work-tab:hover { color: #111b2c; }
+.work-tab.is-active .work-number,
+.work-tab.is-active .work-tab-copy small,
+.work-tab:hover .work-number,
+.work-tab:hover .work-tab-copy small { color: #617087; }
 .work-number, .work-tab-copy small { color: var(--muted); font: .58rem var(--mono); }
 .work-tab-copy { display: flex; flex-direction: column; gap: .45rem; }
 .work-tab-copy strong { font-size: .92rem; font-weight: 600; }
